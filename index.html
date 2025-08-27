@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Álbum Romântico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="album">
+    <h1>Nosso Álbum 💕</h1>
+    
+    <div class="slider">
+      <div class="slides">
+        <div class="slide"><img src="foto2.jpg" alt="Foto 2"></div>
+        <div class="slide"><img src="foto3.jpg" alt="Foto 3"></div>
+        <div class="slide"><img src="foto4.jpg" alt="Foto 4"></div>
+        <div class="slide"><img src="foto5.jpg" alt="Foto 5"></div>
+        <div class="slide"><img src="foto6.jpg" alt="Foto 6"></div>
+      </div>
+    </div>
+    
+    <div class="controls">
+      <button onclick="prevSlide()">⟨ Anterior</button>
+      <button onclick="nextSlide()">Próxima ⟩</button>
+    </div>
+    
+    <div class="message">
+      <p>Para que você se sinta amado para sempre vendo isso! Eu te amo 💖</p>
+    </div>
+  </div>
+
+  <script>
+    let index = 0;
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+
+    function showSlide(i) {
+      index = (i + total) % total;
+
+      slides.forEach((slide, idx) => {
+        slide.classList.remove('active', 'prev', 'next');
+        if (idx === index) {
+          slide.classList.add('active'); // foco
+        } else if (idx === (index - 1 + total) % total) {
+          slide.classList.add('prev'); // atrás esquerda
+        } else if (idx === (index + 1) % total) {
+          slide.classList.add('next'); // atrás direita
+        }
+      });
+    }
+
+    function nextSlide() {
+      showSlide(index + 1);
+    }
+
+    function prevSlide() {
+      showSlide(index - 1);
+    }
+
+    // Inicializa
+    showSlide(index);
+
+    // Loop automático
+    setInterval(() => {
+      nextSlide();
+    }, 4000);
+  </script>
+</body>
+</html>

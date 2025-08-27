@@ -1,0 +1,164 @@
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(135deg, #f9e0f0, #fce4ec);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #5e3c58;
+  padding: 20px;
+}
+
+.album {
+  background: #fff0f6;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  max-width: 800px;
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: #a23b72;
+  animation: float 3s infinite ease-in-out;
+}
+
+/* Área principal do slider */
+.slider {
+  position: relative;
+  height: 400px;
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Cada slide */
+.slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 350px;
+  height: 350px;
+  border-radius: 20px;
+  overflow: hidden;
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0;
+  transition: all 0.8s ease-in-out;
+  filter: blur(5px);
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Foto ativa em destaque */
+.slide.active {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  filter: blur(0);
+  z-index: 3;
+}
+
+/* Foto anterior e próxima (desfocadas atrás) */
+.slide.prev, .slide.next {
+  opacity: 0.6;
+  filter: blur(4px);
+  z-index: 2;
+}
+
+.slide.prev {
+  transform: translate(-70%, -50%) scale(0.8);
+}
+
+.slide.next {
+  transform: translate(-30%, -50%) scale(0.8);
+}
+
+/* Botões */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.controls button {
+  background: #a23b72;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: bold;
+  transition: transform 0.3s, background 0.3s;
+  font-size: 1rem;
+}
+
+.controls button:hover {
+  background: #7b2453;
+  transform: scale(1.1);
+}
+
+/* Mensagem */
+.message {
+  margin-top: 25px;
+  font-size: 1.3rem;
+  font-family: 'Dancing Script', cursive;
+  color: #6a1b4d;
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .slider {
+    height: 300px;
+  }
+  .slide {
+    width: 250px;
+    height: 250px;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .slider {
+    height: 250px;
+  }
+  .slide {
+    width: 200px;
+    height: 200px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+}
